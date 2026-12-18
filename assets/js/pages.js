@@ -12,21 +12,6 @@
     return (d.matches || []).filter((m) => m.status !== "result" && parseDate(m.date, m.time) >= new Date(now.getTime() - 3 * 3600e3))
       .sort((a, b) => parseDate(a.date, a.time) - parseDate(b.date, b.time));
   }
-  function results(d) {
-    return (d.matches || []).filter((m) => m.status === "result").sort((a, b) => parseDate(b.date, b.time) - parseDate(a.date, a.time));
-  }
-  function matchRow(m) {
-    const dt = parseDate(m.date, m.time);
-    const res = m.status === "result";
-    const cls = /^w/i.test(m.score) ? "win" : /^l/i.test(m.score) ? "loss" : "";
-    return `
-      <div class="match-row">
-        <div class="date-chip"><b>${isNaN(dt) ? "–" : dt.getDate()}</b><small>${isNaN(dt) ? "" : dt.toLocaleDateString("en-GB", { month: "short" })}</small></div>
-        <div><h4>vs ${esc(m.opponent)}</h4><p>${esc(m.competition)} · ${esc(m.venue)}</p></div>
-        ${res ? `<span class="score ${cls}">${esc(m.score)}</span>` : `<span class="badge">${esc(m.time)}</span>`}
-      </div>`;
-  }
-
   /* ---------- Match schedule ---------- */
   function initials(name) {
     const words = String(name || "").replace(/\b(team|bashi|club|council|sports)\b/gi, "").trim().split(/\s+/).filter(Boolean);
@@ -107,45 +92,54 @@
      HOME
      ========================================================= */
   K.pages.home = function (d) {
-    // Team banner
-    const tb = d.teamBanner || {};
-    const tbEl = $("#team-banner");
-    if (tbEl) {
-      if (tb.image) {
-        const pic = `<img src="${esc(tb.image)}" alt="${esc(tb.alt || d.brand.name)}" fetchpriority="high">`;
-        tbEl.innerHTML = `
-          <div class="wrap">
-            <div class="team-banner">
-              ${tb.link ? `<a href="${esc(safeUrl(tb.link))}">${pic}</a>` : pic}
-            </div>
-          </div>`;
-      } else tbEl.remove();
-    }
-
-    // Fixtures
+    // Hero
     const next = upcoming(d)[0];
-    const rest = [...upcoming(d).slice(1, 3), ...results(d).slice(0, 3)];
-    $("#fixtures").innerHTML = `
-      <div class="wrap">
-        <div class="section-head reveal"><div><span class="kicker">Fixtures & results</span><h2>Match centre</h2></div><a class="link-arrow" href="news.html">Match reports ${ic("arrow-right-01")}</a></div>
-        <div class="fixtures">
-          <div class="next-match reveal">
-            ${ic("tennis-ball", "bg-icon")}
-            ${next ? `
-              <span class="badge">${ic("calendar-03")} Next match · ${esc(next.competition)}</span>
-              <div class="versus"><span class="team">${esc(next.weAreAway ? next.opponent : d.brand.name)}</span><span class="vs">VS</span><span class="team">${esc(next.weAreAway ? d.brand.name : next.opponent)}</span></div>
-              <div class="match-meta">
-                <span>${ic("calendar-03")}${fmtDate(next.date, { weekday: "long", day: "numeric", month: "long" })}</span>
-                <span>${ic("clock-01")}${esc(next.time)}</span>
-                <span>${ic("location-01")}${esc(next.venue)}</span>
-              </div>
-              <div class="countdown" id="countdown" data-t="${parseDate(next.date, next.time).getTime()}"></div>`
-            : `<span class="badge">${ic("calendar-03")} Next match</span><div class="versus"><span class="team">New fixtures coming soon</span></div><p style="color:rgba(255,255,255,.75)">Follow us on social media for the latest schedule.</p>`}
+    const all = d.matches || [];
+    const comp = next ? [next.competition, next.stage].filter(Boolean).join(" · ") : (all[0] ? [all[0].competition, all[0].stage].filter(Boolean).join(" · ") : "");
+    const fb = (d.social || []).find((s) => s.network === "facebook" && s.url) || {};
+    const words = String(d.brand.name || "").split(" ");
+    const head = words.length > 2 ? `${esc(words[0])}<span>${esc(words.slice(1).join(" "))}</span>` : esc(d.brand.name);
+    const squadN = (d.players || []).filter((p) => !/coach/i.test(p.role)).length;
+    $("#hero").innerHTML = `
+      <div class="hero-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 600" preserveAspectRatio="none"><path class="w1" d="M0 600 C 420 520 760 470 1060 260 C 1230 140 1340 60 1440 0 L1440 600Z"/><path class="w2" d="M380 600 C 760 560 1040 470 1220 330 C 1320 250 1390 170 1440 110 L1440 600Z"/><path class="w3" d="M820 600 C 1080 570 1280 500 1440 380 L1440 600Z"/></svg>
+        <span class="ball b1"></span><span class="ball b2"></span>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          ${comp ? `<span class="hero-pill"><span class="pulse"></span>${esc(comp)}</span>` : ""}
+          <h1>${head}</h1>
+          <p class="hero-tag">${esc(d.brand.tagline || "")}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#schedule">${ic("calendar-03")} Match schedule</a>
+            ${fb.url ? `<a class="btn btn-ghost btn-lg" href="${esc(safeUrl(fb.url))}" target="_blank" rel="noopener">${ic("facebook-01")} Follow on Facebook</a>` : ""}
           </div>
-          <div class="match-list">${rest.length ? rest.map(matchRow).join("") : `<div class="empty">${ic("calendar-03")}<p>No other matches yet.</p></div>`}</div>
+          <div class="hero-facts">
+            <div><b>${all.length}</b><span>Cup matches</span></div>
+            ${next && next.stage ? `<div><b>${esc(next.stage.replace(/^group\s*/i, ""))}</b><span>Group</span></div>` : ""}
+            ${squadN ? `<div><b>${squadN}</b><span>Players</span></div>` : ""}
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="crest-orb"><span class="ring"></span><img src="${esc(d.brand.logo)}" alt="${esc(d.brand.name)} crest" fetchpriority="high"></div>
+          ${next ? `
+          <div class="next-card">
+            <span class="nc-label">Next match · ${esc(fmtDate(next.date, { weekday: "short", day: "numeric", month: "short" }))} · ${esc(fmt12(next.time))}</span>
+            <b class="nc-vs">vs ${esc(next.opponent)}</b>
+            <span class="nc-venue">${ic("location-01")} ${esc(next.venue)}</span>
+            <div class="countdown" id="countdown" data-t="${parseDate(next.date, next.time).getTime()}"></div>
+          </div>` : ""}
         </div>
       </div>`;
     startCountdown();
+
+    // Ticker
+    const tk = $("#ticker");
+    if (tk) {
+      const items = [d.brand.name, d.brand.tagline, ...all.map((m) => `${fmtDate(m.date, { day: "numeric", month: "short" })} · vs ${m.opponent}`), d.contact && d.contact.island].filter(Boolean);
+      const row = items.map((t) => `<span>${esc(t)}</span><i class="tk-dot"></i>`).join("");
+      tk.innerHTML = `<div class="ticker-track">${row}${row}</div>`;
+    }
 
     // Match schedule (every fixture)
     renderSchedule(d);
@@ -160,7 +154,7 @@
         <div class="section-head reveal"><div><span class="kicker">The squad</span><h2>Meet the team</h2></div><p>The players and coaches who carry Kaashidhoo's name onto every court.</p></div>
         <div class="players">${(d.players || []).map((p) => `
           <div class="player reveal">
-            <div class="ph">${p.photo ? img(p.photo, p.name) : `<span class="ph-icon">${ic("user")}</span>`}${p.number ? `<span class="num">${esc(p.number)}</span>` : ""}</div>
+            <div class="ph${p.photo ? "" : " no-photo"}">${p.photo ? img(p.photo, p.name) : `<span class="ph-court"></span><span class="ph-init">${esc(initials(p.name))}</span>`}${p.number ? `<span class="num">${esc(p.number)}</span>` : ""}</div>
             <h4>${esc(p.name)}</h4><p>${esc(p.role)}</p>
           </div>`).join("")}</div>
       </div>`;

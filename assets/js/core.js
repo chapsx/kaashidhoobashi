@@ -107,7 +107,7 @@
     if (!el) return;
     const links = [
       ["home", "index.html", "Home"],
-      ["fixtures", "index.html#fixtures", "Fixtures"],
+      ["fixtures", "index.html#schedule", "Fixtures"],
       ["news", "news.html", "News"],
       ["visit", "index.html#visit", "Contact"]
     ];
@@ -154,7 +154,7 @@
           <div>
             <h4>Explore</h4>
             <ul>
-              <li><a href="index.html#fixtures">Fixtures & results</a></li>
+              <li><a href="index.html#schedule">Fixtures & results</a></li>
               <li><a href="news.html">Latest news</a></li>
               <li><a href="index.html#squad">Our squad</a></li>
               <li><a href="terms.html">Terms & conditions</a></li>
