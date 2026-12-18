@@ -59,6 +59,7 @@
         </div>
       </div>`;
     if (slides.length > 1) initSlider(slides.length);
+    heroFacebook(d);
 
     // Highlights
     $("#highlights").innerHTML = `
@@ -134,6 +135,38 @@
         </div>
       </div>`;
   };
+
+  // Floating "Latest on Facebook" card inside the hero slider (desktop only).
+  function heroFacebook(d) {
+    const fb = d.facebookFeed || {};
+    const slider = $("#slider");
+    if (!slider || !fb.enabled || !fb.url || fb.showInHero === false) return;
+    if (!window.matchMedia("(min-width: 1100px)").matches) return;
+    const card = document.createElement("aside");
+    card.className = "hero-fb";
+    card.innerHTML = `
+      <div class="hero-fb-head">
+        <span class="live-dot"></span><span>Latest on Facebook</span>
+        <a href="${esc(safeUrl(fb.url))}" target="_blank" rel="noopener" aria-label="Open Facebook page">${ic("arrow-up-right-01")}</a>
+      </div>
+      <div class="hero-fb-body"><div class="hero-fb-loading">${ic("facebook-01")}</div></div>`;
+    slider.classList.add("has-fb");
+    slider.appendChild(card);
+    const body = card.querySelector(".hero-fb-body");
+    const w = Math.min(500, Math.max(180, Math.floor(body.clientWidth)));
+    const h = Math.max(200, Math.floor(body.clientHeight));
+    const src = "https://www.facebook.com/plugins/page.php?" + new URLSearchParams({
+      href: fb.url, tabs: "timeline", width: String(w), height: String(h),
+      small_header: "true", adapt_container_width: "true", hide_cover: "true", show_facepile: "false"
+    }).toString();
+    const frame = document.createElement("iframe");
+    frame.title = "Latest Facebook posts";
+    frame.src = src; frame.width = w; frame.height = h;
+    frame.setAttribute("scrolling", "no"); frame.setAttribute("frameborder", "0");
+    frame.setAttribute("allow", "clipboard-write; encrypted-media; picture-in-picture; web-share");
+    frame.addEventListener("load", () => card.classList.add("loaded"));
+    body.appendChild(frame);
+  }
 
   // Live Facebook posts via Facebook's official Page Plugin (updates automatically).
   function facebookFeed(d) {
