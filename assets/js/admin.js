@@ -243,8 +243,6 @@
   /* =========================================================
      Sections
      ========================================================= */
-  const catOptions = () => (state.categories || []).map((c) => [c.id, c.name]);
-  const money = (n) => `${esc(state.checkout.currency || "MVR")} ${Number(n || 0).toLocaleString()}`;
 
   const SECTIONS = {
     dashboard: { label: "Dashboard", icon: "dashboard-square-01", group: "Overview", render: renderDashboard },
@@ -272,11 +270,6 @@
         row: (x) => ({ title: x.title, sub: esc(x.text), icon: x.icon }),
         make: () => ({ icon: "star", title: "New highlight", text: "" })
       })
-    },
-    about: {
-      label: "About", icon: "information-circle", group: "Website", render: () => objPanel("About section", "Shown on the home page.", [
-        { k: "title", label: "Title", full: true }, { k: "text", label: "Text", type: "textarea", hint: "Blank line = new paragraph" }, { k: "image", label: "Image", type: "image" }
-      ], state.about)
     },
     matches: {
       label: "Fixtures & results", icon: "calendar-03", group: "Website", render: () => listPanel({
@@ -314,41 +307,6 @@
       })
     },
 
-    products: {
-      label: "Products", icon: "store-01", group: "Store", render: () => listPanel({
-        key: "products", title: "Products", lead: "Physical items are delivered; digital items (videos, passes, files) are sent after payment.", noun: "product",
-        fields: [
-          { k: "name", label: "Product name", full: true },
-          { k: "type", label: "Type", type: "select", options: [["physical", "Physical — delivered"], ["digital", "Digital — sent by link/QR"]] },
-          { k: "category", label: "Category", type: "select", options: catOptions },
-          { k: "price", label: "Price", type: "number" }, { k: "salePrice", label: "Sale price", type: "number", hint: "0 = no sale" },
-          { k: "options", label: "Options / sizes", hint: "Comma separated, e.g. S, M, L" }, { k: "stock", label: "Stock (physical)", type: "number" },
-          { k: "featured", label: "Feature on home page", type: "checkbox" },
-          { k: "image", label: "Product image", type: "image", max: 1200 },
-          { k: "description", label: "Description", type: "textarea" }
-        ],
-        row: (p) => ({ title: p.name, sub: `${money(K.unitPrice(p))} · <span class="badge ${p.type === "digital" ? "accent" : ""}">${p.type}</span>${p.featured ? ` <span class="badge dark">featured</span>` : ""}`, thumb: p.image, icon: p.type === "digital" ? "cloud-download" : "package" }),
-        make: () => ({ id: uid("pr"), name: "", category: (state.categories[0] || {}).id || "", type: "physical", price: 0, salePrice: 0, image: "", description: "", options: "", stock: 0, featured: false })
-      })
-    },
-    categories: {
-      label: "Categories", icon: "package", group: "Store", render: () => listPanel({
-        key: "categories", title: "Store categories", lead: "Also listed in the website footer.", noun: "category",
-        fields: [{ k: "name", label: "Name" }, { k: "id", label: "Web address id", hint: "Auto-filled if empty" }, { k: "icon", label: "Icon", type: "icon" }],
-        row: (c) => ({ title: c.name, sub: `shop.html?cat=${esc(c.id)}`, icon: c.icon }),
-        make: () => ({ id: "", name: "", icon: "package" }),
-        beforeSave: (c) => { if (!c.id) c.id = K.slug(c.name) || uid("c"); }
-      })
-    },
-    checkout: {
-      label: "Payments & delivery", icon: "wallet-01", group: "Store", render: () => objPanel("Payments & delivery", "Orders are sent to your WhatsApp number (Contact settings) with these payment details.", [
-        { k: "currency", label: "Currency", hint: "MVR" }, { k: "deliveryFee", label: "Delivery fee — other islands", type: "number" },
-        { k: "bankName", label: "Bank" }, { k: "accountName", label: "Account name" }, { k: "accountNumber", label: "Account number" },
-        { k: "cashOnDelivery", label: "Allow cash on delivery", type: "checkbox" },
-        { k: "deliveryNote", label: "Delivery note", type: "textarea" }, { k: "digitalNote", label: "Digital delivery note", type: "textarea" }
-      ], state.checkout)
-    },
-
     contact: { label: "Contact & map", icon: "location-01", group: "Settings", render: renderContact },
     social: {
       label: "Social media", icon: "share-08", group: "Settings", render: () => listPanel({
@@ -372,7 +330,7 @@
     const frag = document.createDocumentFragment();
     const up = (state.matches || []).filter((m) => m.status !== "result").length;
     const k = h(`<div class="kpis">
-      <a class="kpi" href="#products">${ic("store-01")}<b>${state.products.length}</b><span>Products · ${state.products.filter((p) => p.type === "digital").length} digital</span></a>
+      <a class="kpi" href="#matches">${ic("champion")}<b>${(state.matches || []).filter((m) => m.status === "result" && /^w/i.test(m.score)).length}</b><span>Wins this season</span></a>
       <a class="kpi" href="#news">${ic("news")}<b>${state.news.length}</b><span>News articles</span></a>
       <a class="kpi" href="#matches">${ic("calendar-03")}<b>${up}</b><span>Upcoming matches</span></a>
       <a class="kpi" href="#players">${ic("user-group")}<b>${state.players.length}</b><span>Squad members</span></a>
@@ -442,9 +400,9 @@
   /* ---------- Contact ---------- */
   function renderContact() {
     const c = state.contact;
-    const p = objPanel("Contact & location", "Used in the footer, the map section and for WhatsApp orders.", [
+    const p = objPanel("Contact & location", "Used in the footer and the map section.", [
       { k: "address", label: "Address line" }, { k: "island", label: "Island, atoll, country" },
-      { k: "phone", label: "Phone", hint: "Shown on site" }, { k: "whatsapp", label: "WhatsApp number", hint: "Digits with country code: 9607xxxxxx — receives orders" },
+      { k: "phone", label: "Phone", hint: "Shown on site" }, { k: "whatsapp", label: "WhatsApp number", hint: "Digits with country code: 9607xxxxxx" },
       { k: "email", label: "Email", type: "email" }, { k: "hours", label: "Opening / training hours" },
       { k: "mapQuery", label: "Google Maps location", hint: "Place name, address or \"lat,lng\" (e.g. 4.9572,73.4588)" }, { k: "mapZoom", label: "Map zoom (1–20)", type: "number" }
     ], c);
@@ -596,7 +554,7 @@
     $("input[type=file]", manual).addEventListener("change", (e) => {
       const file = e.target.files[0]; if (!file) return;
       file.text().then((t) => {
-        try { const d = JSON.parse(t); if (!d.brand || !d.products) throw 0; state = d; K.data = state; save(); go("dashboard"); }
+        try { const d = JSON.parse(t); if (!d.brand || !d.hero) throw 0; state = d; K.data = state; save(); go("dashboard"); }
         catch (err) { K.toast("That file is not a valid backup", "information-circle"); }
       });
     });

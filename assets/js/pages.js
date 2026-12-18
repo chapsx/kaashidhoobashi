@@ -1,87 +1,10 @@
 /* =========================================================
-   Page renderers: home, shop, news, terms
+   Page renderers: home, news, terms
    ========================================================= */
 (function () {
   "use strict";
   const K = window.KBT;
-  const { esc, ic, img, $, $$, money, fmtDate, parseDate, prose, safeUrl } = K;
-
-  /* ---------- Shared product card ---------- */
-  function productCard(p, d) {
-    const sale = p.salePrice && Number(p.salePrice) > 0 && Number(p.salePrice) < Number(p.price);
-    return `
-      <article class="card product reveal" data-id="${esc(p.id)}">
-        <a href="#" class="media" data-quick="${esc(p.id)}" aria-label="View ${esc(p.name)}">
-          ${p.image ? img(p.image, p.name) : ""}
-          <span class="media-ph" style="${p.image ? "z-index:-1" : ""}">${ic(p.type === "digital" ? "cloud-download" : "package")}</span>
-          <span class="badge">${ic(p.type === "digital" ? "cloud-download" : "delivery-truck-01")} ${p.type === "digital" ? "Digital" : "Physical"}</span>
-          ${sale ? `<span class="badge sale">Sale</span>` : ""}
-        </a>
-        <div class="body">
-          <h3><a href="#" data-quick="${esc(p.id)}">${esc(p.name)}</a></h3>
-          <p>${esc(categoryName(d, p.category))}</p>
-          <div class="product-foot">
-            <div class="price">${money(K.unitPrice(p), d)}${sale ? `<s>${money(p.price, d)}</s>` : ""}</div>
-            <button class="add-btn" data-add="${esc(p.id)}" aria-label="Add ${esc(p.name)} to bag">${ic("add-01")}</button>
-          </div>
-        </div>
-      </article>`;
-  }
-  function categoryName(d, id) { const c = (d.categories || []).find((c) => c.id === id); return c ? c.name : ""; }
-  function optionsOf(p) { return String(p.options || "").split(",").map((s) => s.trim()).filter(Boolean); }
-
-  function bindProductActions(root, d) {
-    $$("[data-add]", root).forEach((b) => b.addEventListener("click", (e) => {
-      e.preventDefault();
-      const p = d.products.find((x) => x.id === b.dataset.add);
-      if (p && p.type === "physical" && optionsOf(p).length) quickView(p, d); else K.addToCart(b.dataset.add, "", 1);
-    }));
-    $$("[data-quick]", root).forEach((a) => a.addEventListener("click", (e) => {
-      e.preventDefault();
-      const p = d.products.find((x) => x.id === a.dataset.quick);
-      if (p) quickView(p, d);
-    }));
-  }
-
-  function quickView(p, d) {
-    let m = $("#quick-modal");
-    if (!m) {
-      m = document.createElement("div");
-      m.className = "modal"; m.id = "quick-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
-      m.innerHTML = `<div class="modal-box"></div>`;
-      document.body.appendChild(m);
-      m.addEventListener("click", (e) => { if (e.target === m) close(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-    }
-    function close() { m.classList.remove("open"); document.body.style.overflow = ""; }
-    const opts = optionsOf(p);
-    const sale = p.salePrice && Number(p.salePrice) > 0 && Number(p.salePrice) < Number(p.price);
-    let sel = opts[0] || "", qty = 1;
-    const box = m.querySelector(".modal-box");
-    box.innerHTML = `
-      <button class="icon-btn modal-close" aria-label="Close">${ic("cancel-01")}</button>
-      <div class="quick">
-        <div class="media">${p.image ? img(p.image, p.name) : `<span class="media-ph">${ic("package")}</span>`}</div>
-        <div class="info">
-          <span class="badge ${p.type === "digital" ? "accent" : ""}" style="align-self:flex-start">${ic(p.type === "digital" ? "cloud-download" : "delivery-truck-01")} ${p.type === "digital" ? "Digital product" : "Physical product"}</span>
-          <h2>${esc(p.name)}</h2>
-          <div class="price" style="font-size:1.5rem">${money(K.unitPrice(p), d)}${sale ? `<s>${money(p.price, d)}</s>` : ""}</div>
-          <p class="desc">${esc(p.description)}</p>
-          ${opts.length ? `<div><label class="field" style="margin-bottom:8px">Choose option</label><div class="option-pills">${opts.map((o, i) => `<button type="button" class="${i ? "" : "active"}" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>` : ""}
-          ${p.type === "physical" ? `<div class="qty" style="align-self:flex-start"><button data-d="-1" aria-label="Decrease">${ic("minus-sign")}</button><span id="qv-qty">1</span><button data-d="1" aria-label="Increase">${ic("add-01")}</button></div>` : ""}
-          <button class="btn btn-primary btn-block" id="qv-add">${ic("shopping-bag-01")} Add to bag</button>
-          <div class="note">${ic(p.type === "digital" ? "cloud-download" : "delivery-truck-01")}<span>${esc(p.type === "digital" ? d.checkout.digitalNote : d.checkout.deliveryNote)}</span></div>
-        </div>
-      </div>`;
-    box.querySelector(".modal-close").addEventListener("click", close);
-    $$("[data-opt]", box).forEach((b) => b.addEventListener("click", () => {
-      $$("[data-opt]", box).forEach((x) => x.classList.remove("active")); b.classList.add("active"); sel = b.dataset.opt;
-    }));
-    $$(".qty [data-d]", box).forEach((b) => b.addEventListener("click", () => { qty = Math.max(1, qty + +b.dataset.d); $("#qv-qty").textContent = qty; }));
-    $("#qv-add").addEventListener("click", () => { K.addToCart(p.id, sel, qty); close(); });
-    m.classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
+  const { esc, ic, img, $, $$, fmtDate, parseDate, prose, safeUrl } = K;
 
   /* ---------- Fixtures helpers ---------- */
   function upcoming(d) {
@@ -122,7 +45,6 @@
                 <p>${esc(s.text)}</p>
                 <div class="slide-actions">
                   ${s.ctaLabel ? `<a class="btn btn-accent" href="${esc(safeUrl(s.ctaLink))}">${esc(s.ctaLabel)} ${ic("arrow-right-01")}</a>` : ""}
-                  ${/shop\.html/.test(s.ctaLink || "") ? "" : `<a class="btn btn-light" href="shop.html">${ic("store-01")} Team store</a>`}
                 </div>
               </div>
             </div>`).join("")}
@@ -143,24 +65,6 @@
       <div class="wrap"><div class="highlights">
         ${(d.highlights || []).map((h) => `<div class="highlight reveal">${ic(h.icon || "star")}<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("")}
       </div></div>`;
-
-    // About
-    const a = d.about || {};
-    const wins = results(d).filter((m) => /^w/i.test(m.score)).length;
-    $("#about").innerHTML = `
-      <div class="wrap about">
-        <div class="about-img reveal">${img(a.image, a.title)}</div>
-        <div class="reveal">
-          <span class="kicker">About the team</span>
-          <h2>${esc(a.title)}</h2>
-          <div class="prose">${prose(a.text)}</div>
-          <div class="stats">
-            <div class="stat"><b>${(d.players || []).length}</b><span>Squad members</span></div>
-            <div class="stat"><b>${(d.matches || []).length}</b><span>Matches this season</span></div>
-            <div class="stat"><b>${wins}</b><span>Wins</span></div>
-          </div>
-        </div>
-      </div>`;
 
     // Fixtures
     const next = upcoming(d)[0];
@@ -205,15 +109,6 @@
             <h4>${esc(p.name)}</h4><p>${esc(p.role)}</p>
           </div>`).join("")}</div>
       </div>`;
-
-    // Store teaser
-    const feat = (d.products || []).filter((p) => p.featured).slice(0, 4);
-    $("#store").innerHTML = feat.length ? `
-      <div class="wrap">
-        <div class="section-head reveal"><div><span class="kicker">Team store</span><h2>Wear the colours</h2></div><a class="link-arrow" href="shop.html">Shop all ${ic("arrow-right-01")}</a></div>
-        <div class="grid grid-4">${feat.map((p) => productCard(p, d)).join("")}</div>
-      </div>` : "";
-    bindProductActions($("#store"), d);
 
     // Visit / map
     const c = d.contact || {};
@@ -288,42 +183,6 @@
     };
     tick(); setInterval(tick, 1000);
   }
-
-  /* =========================================================
-     SHOP
-     ========================================================= */
-  K.pages.shop = function (d) {
-    const params = new URLSearchParams(location.search);
-    let cat = params.get("cat") || "all", type = params.get("type") || "all";
-    const root = $("#shop");
-    root.innerHTML = `
-      <div class="toolbar">
-        <div class="chips" id="cat-chips">
-          <button class="chip" data-cat="all">${ic("store-01")} All</button>
-          ${(d.categories || []).map((c) => `<button class="chip" data-cat="${esc(c.id)}">${ic(c.icon || "package")} ${esc(c.name)}</button>`).join("")}
-        </div>
-        <div class="segmented" id="type-seg">
-          <button data-type="all">All</button><button data-type="physical">Physical</button><button data-type="digital">Digital</button>
-        </div>
-      </div>
-      <div class="grid grid-4" id="product-grid"></div>`;
-    const draw = () => {
-      $$("#cat-chips .chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === cat));
-      $$("#type-seg button").forEach((b) => b.classList.toggle("active", b.dataset.type === type));
-      const list = (d.products || []).filter((p) => (cat === "all" || p.category === cat) && (type === "all" || p.type === type));
-      const grid = $("#product-grid");
-      grid.innerHTML = list.length ? list.map((p) => productCard(p, d)).join("") : `<div class="empty" style="grid-column:1/-1">${ic("package")}<p>No products here yet.</p></div>`;
-      bindProductActions(grid, d);
-      K.reveal();
-      const u = new URL(location.href);
-      cat === "all" ? u.searchParams.delete("cat") : u.searchParams.set("cat", cat);
-      type === "all" ? u.searchParams.delete("type") : u.searchParams.set("type", type);
-      history.replaceState(null, "", u);
-    };
-    $$("#cat-chips .chip").forEach((c) => c.addEventListener("click", () => { cat = c.dataset.cat; draw(); }));
-    $$("#type-seg button").forEach((b) => b.addEventListener("click", () => { type = b.dataset.type; draw(); }));
-    draw();
-  };
 
   /* =========================================================
      NEWS

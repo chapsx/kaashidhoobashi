@@ -55,11 +55,11 @@ window.KBT_CONTENT = {
     },
     {
       "image": "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1800&q=80",
-      "eyebrow": "Team store",
-      "title": "Wear the colours of Kaashidhoo.",
-      "text": "Official jerseys, caps and match videos — delivered anywhere in the Maldives.",
-      "ctaLabel": "Visit the store",
-      "ctaLink": "shop.html"
+      "eyebrow": "Match day",
+      "title": "Bring the noise. Back the team.",
+      "text": "Home matches at Kaashidhoo Sports Ground are free for everyone. Come early, bring your family, wear teal.",
+      "ctaLabel": "See the fixtures",
+      "ctaLink": "index.html#fixtures"
     }
   ],
   "highlights": [
@@ -68,11 +68,6 @@ window.KBT_CONTENT = {
     { "icon": "tennis-ball", "title": "Daily training", "text": "Structured sessions for juniors, youth and senior players." },
     { "icon": "medal-01", "title": "Proud legacy", "text": "Keeping the traditional Maldivian sport of bashi alive and strong." }
   ],
-  "about": {
-    "title": "More than a team",
-    "text": "Bashi is one of the Maldives' oldest sports, and on Kaashidhoo it is a way of life. Our team trains young athletes, competes across the country and brings the whole island together on match day.\n\nWhether you play, cheer, volunteer or sponsor — there is a place for you in the Kaashidhoo Bashi family.",
-    "image": "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1400&q=80"
-  },
   "matches": [
     { "id": "m1", "date": "2027-01-09", "time": "16:30", "opponent": "Thulusdhoo Bashi Club", "venue": "Kaashidhoo Sports Ground", "competition": "Kaafu Atoll League", "status": "upcoming", "score": "" },
     { "id": "m2", "date": "2027-01-23", "time": "17:00", "opponent": "Malé City Bashi", "venue": "Malé Ekuveni Court", "competition": "National Bashi Cup", "status": "upcoming", "score": "" },
@@ -108,41 +103,17 @@ window.KBT_CONTENT = {
     },
     {
       "id": "n3",
-      "title": "New home jersey revealed",
+      "title": "Thank you to our island supporters",
       "date": "2026-11-15",
-      "category": "Store",
+      "category": "Community",
       "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80",
-      "excerpt": "Inspired by the lagoon around Kaashidhoo — the 2027 home kit is now available in the team store.",
-      "body": "Inspired by the turquoise lagoon around our island, the 2027 home jersey is lightweight, breathable and made for the Maldivian heat.\n\nOrder yours now from the team store. Delivery available to all atolls."
+      "excerpt": "From the council to every family on the island — your support keeps Kaashidhoo bashi strong.",
+      "body": "This season would not be possible without the support of Kaashidhoo Council, local businesses and the families who come to every match.\n\nIf you would like to volunteer or sponsor the team, contact us on WhatsApp or visit the clubhouse during training hours."
     }
   ],
-  "categories": [
-    { "id": "jerseys", "name": "Jerseys & Kits", "icon": "running-shoes" },
-    { "id": "accessories", "name": "Accessories", "icon": "package" },
-    { "id": "videos", "name": "Match Videos", "icon": "video-01" },
-    { "id": "tickets", "name": "Tickets & Passes", "icon": "ticket-01" }
-  ],
-  "products": [
-    { "id": "pr1", "name": "2027 Home Jersey", "category": "jerseys", "type": "physical", "price": 450, "salePrice": 0, "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80", "description": "Official lightweight home jersey in lagoon teal. Breathable fabric made for island heat.", "options": "XS, S, M, L, XL", "stock": 40, "featured": true },
-    { "id": "pr2", "name": "Training T-Shirt", "category": "jerseys", "type": "physical", "price": 250, "salePrice": 199, "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80", "description": "Soft cotton-blend tee with the team crest. Perfect for training or match day.", "options": "S, M, L, XL", "stock": 60, "featured": true },
-    { "id": "pr3", "name": "Team Cap", "category": "accessories", "type": "physical", "price": 180, "salePrice": 0, "image": "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80", "description": "Adjustable cap with embroidered KBT logo. Sun protection for the sideline.", "options": "", "stock": 25, "featured": false },
-    { "id": "pr4", "name": "Full Match Video — vs Dhiffushi", "category": "videos", "type": "digital", "price": 75, "salePrice": 0, "image": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=80", "description": "HD recording of our 3 – 1 opening league win. Download link sent after payment is confirmed.", "options": "", "stock": 0, "featured": true },
-    { "id": "pr5", "name": "Season Highlights 2026", "category": "videos", "type": "digital", "price": 120, "salePrice": 99, "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80", "description": "Every big moment of the 2026 season in one film. Digital download.", "options": "", "stock": 0, "featured": false },
-    { "id": "pr6", "name": "Supporter Season Pass", "category": "tickets", "type": "digital", "price": 300, "salePrice": 0, "image": "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=80", "description": "Digital pass with priority seating at all 2027 home matches. Sent to your phone as a QR code.", "options": "", "stock": 0, "featured": true }
-  ],
-  "checkout": {
-    "currency": "MVR",
-    "bankName": "Bank of Maldives",
-    "accountName": "Kaashidhoo Bashi Team",
-    "accountNumber": "7730000000000",
-    "deliveryFee": 50,
-    "cashOnDelivery": true,
-    "deliveryNote": "Physical items are delivered within Kaashidhoo free of charge. Other islands: a flat delivery fee applies; ferry/cargo times vary.",
-    "digitalNote": "Digital items (videos, passes) are sent to your phone or email once your bank transfer is confirmed."
-  },
   "terms": {
     "updated": "2026-12-18",
-    "body": "## 1. About these terms\nThese terms apply to the use of this website and all purchases made through the Kaashidhoo Bashi Team store. By using the website you agree to them.\n\n## 2. Orders\n- Orders are confirmed only after we contact you by WhatsApp or phone.\n- Prices are listed in Maldivian Rufiyaa (MVR) and include GST where applicable.\n- We may cancel an order if an item is out of stock; any payment will be refunded in full.\n\n## 3. Payment\nPayment is made by bank transfer to the account shown at checkout. Cash on delivery is available for physical items within Kaashidhoo. Please send your transfer slip via WhatsApp.\n\n## 4. Delivery of physical products\nDelivery within Kaashidhoo is usually within 2 working days. Deliveries to other islands depend on ferry and cargo schedules. We are not responsible for delays caused by weather or transport operators.\n\n## 5. Digital products\nMatch videos, season passes and other digital items are delivered by link or QR code after payment is confirmed. Digital items are for personal use only and must not be shared, resold or published.\n\n## 6. Returns and refunds\nPhysical items may be exchanged within 7 days if unused and in original condition. Digital products cannot be refunded once delivered, unless the file is faulty.\n\n## 7. Privacy\nWe only use your name, phone number and address to process your order. We never sell your information.\n\n## 8. Contact\nQuestions about these terms? Contact us using the details at the bottom of this page."
+    "body": "## 1. About these terms\nThese terms apply to your use of the Kaashidhoo Bashi Team website. By using the website you agree to them.\n\n## 2. Content\nAll news, photos, videos and logos on this website belong to Kaashidhoo Bashi Team or are used with permission. Please do not copy or republish them without our written consent.\n\n## 3. Fixtures and information\nWe do our best to keep fixtures, results and team information accurate, but match times and venues can change. Please check our social media for last-minute updates.\n\n## 4. Photos of players and supporters\nPhotos taken at matches and events may be published on this website and our social media. If you would like a photo of yourself or your child removed, contact us and we will remove it promptly.\n\n## 5. External links\nThis website links to other sites such as Google Maps and social media. We are not responsible for their content or privacy practices.\n\n## 6. Privacy\nThis website does not collect personal information. If you contact us by phone, WhatsApp or email, we only use your details to reply to you.\n\n## 7. Changes\nWe may update these terms from time to time. The date at the top of this page shows when they were last changed.\n\n## 8. Contact\nQuestions about these terms? Contact us using the details at the bottom of this page."
   },
   "admin": {
     "passwordHash": ""

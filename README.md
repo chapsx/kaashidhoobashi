@@ -4,8 +4,7 @@ Static website (HTML/CSS/JS, no build step) with a built-in content portal.
 
 | Page | File |
 |---|---|
-| Home (slider, icon highlights, fixtures, news, squad, store, map) | `index.html` |
-| Team store (physical + digital products, cart, WhatsApp checkout) | `shop.html` |
+| Home (slider, icon highlights, fixtures, news, squad, map) | `index.html` |
 | News list / article (`news.html?id=…`) | `news.html` |
 | Terms & conditions | `terms.html` |
 | Content portal | `admin.html` |
@@ -26,5 +25,4 @@ All content and branding live in **`data/content.js`**, which the portal edits.
 
 ## Notes
 - The portal password is a convenience lock, not real security. What actually protects the live site is the GitHub token, which is only stored in your browser.
-- Orders are sent to the WhatsApp number in *Contact & map* with bank-transfer details. There is no online card payment yet.
 - Icons: [Hugeicons](https://hugeicons.com) stroke-rounded web font. Map: Google Maps embed (no API key needed).
