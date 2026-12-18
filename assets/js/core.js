@@ -163,24 +163,24 @@
           </div>
           <div>
             <h4>Store categories</h4>
-            <ul>${(data.categories || []).map((cat) => `<li><a href="shop.html?cat=${encodeURIComponent(cat.id)}">${ic(cat.icon || "package")}${esc(cat.name)}</a></li>`).join("")}</ul>
+            <ul>${(data.categories || []).map((cat) => `<li><a href="shop.html?cat=${encodeURIComponent(cat.id)}">${esc(cat.name)}</a></li>`).join("")}</ul>
           </div>
           <div>
             <h4>Explore</h4>
             <ul>
-              <li><a href="index.html#fixtures">${ic("calendar-03")}Fixtures & results</a></li>
-              <li><a href="news.html">${ic("news")}Latest news</a></li>
-              <li><a href="index.html#squad">${ic("user-group")}Our squad</a></li>
-              <li><a href="terms.html">${ic("file-01")}Terms & conditions</a></li>
+              <li><a href="index.html#fixtures">Fixtures & results</a></li>
+              <li><a href="news.html">Latest news</a></li>
+              <li><a href="index.html#squad">Our squad</a></li>
+              <li><a href="terms.html">Terms & conditions</a></li>
             </ul>
           </div>
           <div>
             <h4>Visit us</h4>
             <ul class="footer-contact">
-              <li>${ic("location-01")}<span>${esc(c.address)}<br>${esc(c.island)}</span></li>
-              ${c.phone ? `<li>${ic("call")}<a href="tel:${esc(c.phone.replace(/\s/g, ""))}">${esc(c.phone)}</a></li>` : ""}
-              ${c.email ? `<li>${ic("mail-01")}<a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>` : ""}
-              ${c.hours ? `<li>${ic("clock-01")}<span>${esc(c.hours)}</span></li>` : ""}
+              <li><span>${esc(c.address)}<br>${esc(c.island)}</span></li>
+              ${c.phone ? `<li><a href="tel:${esc(c.phone.replace(/\s/g, ""))}">${esc(c.phone)}</a></li>` : ""}
+              ${c.email ? `<li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>` : ""}
+              ${c.hours ? `<li><span>${esc(c.hours)}</span></li>` : ""}
             </ul>
           </div>
         </div>
