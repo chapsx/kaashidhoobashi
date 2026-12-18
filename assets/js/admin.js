@@ -281,14 +281,16 @@
       label: "Fixtures & results", icon: "calendar-03", group: "Website", render: () => listPanel({
         key: "matches", title: "Fixtures & results", lead: "Upcoming matches show a live countdown. Set status to Result and add a score after the game.", noun: "match",
         fields: [
-          { k: "opponent", label: "Opponent" }, { k: "competition", label: "Competition" },
-          { k: "date", label: "Date", type: "date" }, { k: "time", label: "Time", type: "time" },
+          { k: "label", label: "Match label", hint: "e.g. Match 1" }, { k: "opponent", label: "Opponent" },
+          { k: "competition", label: "Competition" }, { k: "stage", label: "Stage / group", hint: "e.g. Group D" },
+          { k: "date", label: "Date", type: "date" }, { k: "time", label: "Start time", type: "time" },
+          { k: "endTime", label: "End time", type: "time" }, { k: "weAreAway", label: "Opponent is listed first", type: "checkbox" },
           { k: "venue", label: "Venue", full: true },
           { k: "status", label: "Status", type: "select", options: [["upcoming", "Upcoming"], ["result", "Result"]] },
           { k: "score", label: "Score", hint: "Start with W, L or D — e.g. W 3 – 1" }
         ],
         row: (m) => ({ title: `vs ${m.opponent}`, sub: `${K.fmtDate(m.date)} · ${esc(m.competition)} · <span class="badge ${m.status === "result" ? "dark" : ""}">${m.status === "result" ? esc(m.score || "Result") : "Upcoming"}</span>`, icon: "calendar-03" }),
-        make: () => ({ id: uid("m"), date: new Date().toISOString().slice(0, 10), time: "16:30", opponent: "", venue: state.contact.address || "", competition: "", status: "upcoming", score: "" })
+        make: () => ({ id: uid("m"), label: "", date: new Date().toISOString().slice(0, 10), time: "16:30", endTime: "", opponent: "", weAreAway: false, venue: ((state.matches || [])[0] || {}).venue || "", competition: ((state.matches || [])[0] || {}).competition || "", stage: ((state.matches || [])[0] || {}).stage || "", status: "upcoming", score: "" })
       })
     },
     players: {

@@ -59,12 +59,11 @@ window.KBT_CONTENT = {
     { "icon": "medal-01", "title": "Proud legacy", "text": "Keeping the traditional Maldivian sport of bashi alive and strong." }
   ],
   "matches": [
-    { "id": "m1", "date": "2027-01-09", "time": "16:30", "opponent": "Thulusdhoo Bashi Club", "venue": "Kaashidhoo Sports Ground", "competition": "Kaafu Atoll League", "status": "upcoming", "score": "" },
-    { "id": "m2", "date": "2027-01-23", "time": "17:00", "opponent": "Malé City Bashi", "venue": "Malé Ekuveni Court", "competition": "National Bashi Cup", "status": "upcoming", "score": "" },
-    { "id": "m3", "date": "2026-12-05", "time": "16:30", "opponent": "Dhiffushi Women's Team", "venue": "Kaashidhoo Sports Ground", "competition": "Kaafu Atoll League", "status": "result", "score": "W 3 – 1" },
-    { "id": "m4", "date": "2026-11-21", "time": "16:00", "opponent": "Huraa Sports Club", "venue": "Huraa Court", "competition": "Friendly", "status": "result", "score": "W 2 – 0" }
-  ],
-  "players": [
+    { "id": "bam1", "label": "Match 1", "date": "2026-12-20", "time": "18:30", "endTime": "19:30", "opponent": "Bandidhoo Bashi Team", "weAreAway": true, "venue": "Lagoons Ground, Malé", "competition": "BashiBall Association Cup 2026", "stage": "Group D", "status": "upcoming", "score": "" },
+    { "id": "bam2", "label": "Match 2", "date": "2026-12-22", "time": "08:30", "endTime": "09:30", "opponent": "Badhahi Team", "weAreAway": false, "venue": "Lagoons Ground, Malé", "competition": "BashiBall Association Cup 2026", "stage": "Group D", "status": "upcoming", "score": "" },
+    { "id": "bam3", "label": "Match 3", "date": "2026-12-23", "time": "08:30", "endTime": "09:30", "opponent": "Team Gulhi", "weAreAway": false, "venue": "Lagoons Ground, Malé", "competition": "BashiBall Association Cup 2026", "stage": "Group D", "status": "upcoming", "score": "" },
+    { "id": "bam4", "label": "Match 4", "date": "2026-12-24", "time": "17:30", "endTime": "18:30", "opponent": "Nellaidhoo Council Bashi Team", "weAreAway": false, "venue": "Lagoons Ground, Malé", "competition": "BashiBall Association Cup 2026", "stage": "Group D", "status": "upcoming", "score": "" }
+  ],  "players": [
     { "id": "p1", "name": "Aishath Shifa", "role": "Captain · Server", "number": "7", "photo": "" },
     { "id": "p2", "name": "Mariyam Nuha", "role": "Catcher", "number": "3", "photo": "" },
     { "id": "p3", "name": "Fathimath Raya", "role": "Catcher", "number": "11", "photo": "" },

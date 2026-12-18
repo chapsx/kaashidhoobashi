@@ -27,6 +27,82 @@
       </div>`;
   }
 
+  /* ---------- Match schedule ---------- */
+  function initials(name) {
+    const words = String(name || "").replace(/\b(team|bashi|club|council|sports)\b/gi, "").trim().split(/\s+/).filter(Boolean);
+    const w = words.length ? words : String(name || "?").split(/\s+/);
+    if (w.length > 1) return (w[0][0] + w[1][0]).toUpperCase();
+    const c = w[0].slice(1).match(/[^aeiou\W\d]/i);
+    return (w[0][0] + (c ? c[0] : w[0][1] || "")).toUpperCase();
+  }
+  function fmt12(t) {
+    if (!t) return "";
+    const [h, m] = t.split(":").map(Number);
+    return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+  }
+  function matchState(m) {
+    if (m.status === "result") return { key: "ft", label: "Full time" };
+    const start = parseDate(m.date, m.time), end = m.endTime ? parseDate(m.date, m.endTime) : new Date(start.getTime() + 3600e3), now = new Date();
+    if (now >= start && now <= end) return { key: "live", label: "Live now" };
+    if (now > end) return { key: "done", label: "Played" };
+    if (start.toDateString() === now.toDateString()) return { key: "today", label: "Today" };
+    const days = Math.ceil((new Date(start.toDateString()) - new Date(now.toDateString())) / 864e5);
+    return { key: "soon", label: days === 1 ? "Tomorrow" : `In ${days} days` };
+  }
+  function icsFor(m, d) {
+    // Maldives time (UTC+5)
+    const toUtc = (t) => new Date(`${m.date}T${t}:00+05:00`).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const end = m.endTime || (() => { const [h, mi] = m.time.split(":").map(Number); return `${String(h + 1).padStart(2, "0")}:${String(mi).padStart(2, "0")}`; })();
+    const ours = d.brand.name, title = m.weAreAway ? `${m.opponent} vs ${ours}` : `${ours} vs ${m.opponent}`;
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//KBT//Schedule//EN", "BEGIN:VEVENT",
+      `UID:${m.id || m.date + m.time}@kaashidhoobashi.live`, `DTSTAMP:${toUtc("00:00")}`, `DTSTART:${toUtc(m.time)}`, `DTEND:${toUtc(end)}`,
+      `SUMMARY:${title}`, `LOCATION:${m.venue || ""}`, `DESCRIPTION:${[m.competition, m.stage, m.label].filter(Boolean).join(" · ")}`, "END:VEVENT", "END:VCALENDAR"];
+    return "data:text/calendar;charset=utf-8," + encodeURIComponent(lines.join("\r\n"));
+  }
+  function crest(name, ours, d) {
+    if (ours && d.brand.logo) return `<span class="crest ours"><img src="${esc(d.brand.logo)}" alt=""></span>`;
+    return `<span class="crest${ours ? " ours" : ""}">${esc(ours ? (d.brand.shortName || initials(name)) : initials(name))}</span>`;
+  }
+  function renderSchedule(d) {
+    const el = $("#schedule"); if (!el) return;
+    const all = [...(d.matches || [])].sort((a, b) => parseDate(a.date, a.time) - parseDate(b.date, b.time));
+    if (!all.length) { el.remove(); return; }
+    const nextId = (upcoming(d)[0] || {}).id;
+    const comp = all[0].competition, stage = all[0].stage, venues = [...new Set(all.map((m) => m.venue).filter(Boolean))];
+    el.innerHTML = `
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="kicker">${esc([comp, stage].filter(Boolean).join(" · ") || "Fixtures")}</span><h2>Match schedule</h2></div>
+          ${venues.length === 1 ? `<span class="venue-chip">${ic("location-01")} ${esc(venues[0])}</span>` : ""}
+        </div>
+        <div class="schedule">
+          ${all.map((m, i) => {
+            const st = matchState(m), dt = parseDate(m.date, m.time), ours = d.brand.name;
+            const left = m.weAreAway ? [m.opponent, false] : [ours, true], right = m.weAreAway ? [ours, true] : [m.opponent, false];
+            return `
+            <article class="fx-card reveal${m.id === nextId ? " is-next" : ""} st-${st.key}" style="transition-delay:${i * 80}ms">
+              <div class="fx-top">
+                <span class="fx-no">${esc(m.label || `Match ${i + 1}`)}</span>
+                <span class="fx-state">${st.key === "live" ? '<span class="live-dot"></span>' : ""}${m.id === nextId && st.key !== "live" ? "Next match · " : ""}${esc(st.label)}</span>
+              </div>
+              <div class="fx-teams">
+                <div class="fx-team${left[1] ? " us" : ""}">${crest(left[0], left[1], d)}<b>${esc(left[0])}</b></div>
+                <div class="fx-vs">${m.status === "result" && m.score ? `<span class="fx-score">${esc(m.score)}</span>` : "VS"}</div>
+                <div class="fx-team${right[1] ? " us" : ""}">${crest(right[0], right[1], d)}<b>${esc(right[0])}</b></div>
+              </div>
+              <div class="fx-foot">
+                <div class="fx-date"><b>${isNaN(dt) ? "–" : dt.getDate()}</b><span>${isNaN(dt) ? "" : dt.toLocaleDateString("en-GB", { month: "short" })}</span></div>
+                <div class="fx-meta">
+                  <span>${ic("calendar-03")} ${isNaN(dt) ? esc(m.date) : dt.toLocaleDateString("en-GB", { weekday: "long" })}</span>
+                  <span>${ic("clock-01")} ${esc(fmt12(m.time))}${m.endTime ? ` – ${esc(fmt12(m.endTime))}` : ""}</span>
+                </div>
+                ${m.status !== "result" ? `<a class="fx-cal" href="${icsFor(m, d)}" download="${esc((m.label || "match").replace(/\s+/g, "-").toLowerCase())}.ics" title="Add to calendar" aria-label="Add to calendar">${ic("calendar-03")}<span>Add</span></a>` : ""}
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+      </div>`;
+  }
   /* =========================================================
      HOME
      ========================================================= */
@@ -77,7 +153,7 @@
             ${ic("tennis-ball", "bg-icon")}
             ${next ? `
               <span class="badge">${ic("calendar-03")} Next match · ${esc(next.competition)}</span>
-              <div class="versus"><span class="team">${esc(d.brand.name)}</span><span class="vs">VS</span><span class="team">${esc(next.opponent)}</span></div>
+              <div class="versus"><span class="team">${esc(next.weAreAway ? next.opponent : d.brand.name)}</span><span class="vs">VS</span><span class="team">${esc(next.weAreAway ? d.brand.name : next.opponent)}</span></div>
               <div class="match-meta">
                 <span>${ic("calendar-03")}${fmtDate(next.date, { weekday: "long", day: "numeric", month: "long" })}</span>
                 <span>${ic("clock-01")}${esc(next.time)}</span>
@@ -91,14 +167,8 @@
       </div>`;
     startCountdown();
 
-    // News
-    const news = [...(d.news || [])].sort((x, y) => (y.date > x.date ? 1 : -1)).slice(0, 3);
-    $("#news").innerHTML = `
-      <div class="wrap">
-        <div class="section-head reveal"><div><span class="kicker">Latest</span><h2>News from the court</h2></div><a class="link-arrow" href="news.html">All news ${ic("arrow-right-01")}</a></div>
-        <div class="grid grid-3">${news.map(newsCard).join("")}</div>
-      </div>`;
-
+    // Match schedule (every fixture)
+    renderSchedule(d);
     // Facebook feed
     const fbEl = $("#facebook");
     const fbHTML = facebookFeed(d);
