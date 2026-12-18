@@ -107,35 +107,6 @@
      HOME
      ========================================================= */
   K.pages.home = function (d) {
-    // Hero banner (no photos) + latest Facebook card
-    const b = d.banner || (d.hero && d.hero[0]) || {};
-    const fb = d.facebookFeed || {};
-    const showFb = !!(fb.enabled && fb.url && fb.showInHero !== false);
-    $("#hero").innerHTML = `
-      <div class="wrap">
-        <div class="banner${showFb ? " has-fb" : ""}">
-          <div class="banner-deco" aria-hidden="true">${ic("tennis-ball")}</div>
-          <div class="banner-content">
-            ${b.eyebrow ? `<span class="eyebrow">${esc(b.eyebrow)}</span>` : ""}
-            <h1>${esc(b.title)}</h1>
-            ${b.text ? `<p>${esc(b.text)}</p>` : ""}
-            <div class="slide-actions">
-              ${b.ctaLabel ? `<a class="btn btn-accent" href="${esc(safeUrl(b.ctaLink))}">${esc(b.ctaLabel)} ${ic("arrow-right-01")}</a>` : ""}
-              ${b.cta2Label ? `<a class="btn btn-light" href="${esc(safeUrl(b.cta2Link))}">${esc(b.cta2Label)}</a>` : ""}
-            </div>
-          </div>
-          ${showFb ? `
-          <aside class="hero-fb">
-            <div class="hero-fb-head">
-              <span class="live-dot"></span><span>Latest on Facebook</span>
-              <a href="${esc(safeUrl(fb.url))}" target="_blank" rel="noopener" aria-label="Open Facebook page">${ic("arrow-up-right-01")}</a>
-            </div>
-            <div class="hero-fb-body"><div class="hero-fb-loading">${ic("facebook-01")}</div></div>
-          </aside>` : ""}
-        </div>
-      </div>`;
-    if (showFb) mountHeroFacebook(fb);
-
     // Highlights
     $("#highlights").innerHTML = `
       <div class="wrap"><div class="highlights">
@@ -205,24 +176,6 @@
       </div>`;
   };
 
-  // Load Facebook's Page Plugin into the hero card, sized to the card.
-  function mountHeroFacebook(fb) {
-    const card = $(".hero-fb"), body = $(".hero-fb-body");
-    if (!card || !body) return;
-    const w = Math.min(500, Math.max(180, Math.floor(body.clientWidth)));
-    const h = Math.max(200, Math.floor(body.clientHeight));
-    const frame = document.createElement("iframe");
-    frame.title = "Latest Facebook posts";
-    frame.src = "https://www.facebook.com/plugins/page.php?" + new URLSearchParams({
-      href: fb.url, tabs: "timeline", width: String(w), height: String(h),
-      small_header: "true", adapt_container_width: "true", hide_cover: "true", show_facepile: "false"
-    }).toString();
-    frame.width = w; frame.height = h;
-    frame.setAttribute("scrolling", "no"); frame.setAttribute("frameborder", "0");
-    frame.setAttribute("allow", "clipboard-write; encrypted-media; picture-in-picture; web-share");
-    frame.addEventListener("load", () => card.classList.add("loaded"));
-    body.appendChild(frame);
-  }
   // Live Facebook posts via Facebook's official Page Plugin (updates automatically).
   function facebookFeed(d) {
     const fb = d.facebookFeed || {};

@@ -38,19 +38,9 @@ window.KBT_CONTENT = {
   ],
   "facebookFeed": {
     "enabled": true,
-    "showInHero": true,
     "url": "https://www.facebook.com/profile.php?id=61596727727133",
     "title": "Latest from Facebook",
     "text": "Match-day photos, results and team news — straight from our Facebook page. New posts appear here automatically."
-  },
-  "banner": {
-    "eyebrow": "Season 2027",
-    "title": "One island. One team. One spirit.",
-    "text": "Kaashidhoo Bashi Team brings the island's proudest tradition to every court in the Maldives.",
-    "ctaLabel": "View fixtures",
-    "ctaLink": "index.html#fixtures",
-    "cta2Label": "Join the team",
-    "cta2Link": "index.html#visit"
   },
   "highlights": [
     { "icon": "champion", "title": "Tournament ready", "text": "Competing in national and atoll bashi championships every season." },

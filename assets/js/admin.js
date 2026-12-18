@@ -248,17 +248,7 @@
     dashboard: { label: "Dashboard", icon: "dashboard-square-01", group: "Overview", render: renderDashboard },
     brand: { label: "Brand & design", icon: "paint-board", group: "Overview", render: renderBrand },
 
-    banner: {
-      label: "Home banner", icon: "image-01", group: "Website", render: () => {
-        state.banner = state.banner || { eyebrow: "", title: "", text: "", ctaLabel: "", ctaLink: "", cta2Label: "", cta2Link: "" };
-        return objPanel("Home banner", "The big banner at the top of the home page. The latest Facebook posts show on its right (turn off under Facebook feed).", [
-          { k: "eyebrow", label: "Small label", hint: "e.g. Season 2027" }, { k: "title", label: "Headline" },
-          { k: "text", label: "Text", type: "textarea" },
-          { k: "ctaLabel", label: "Main button label" }, { k: "ctaLink", label: "Main button link", hint: "e.g. index.html#fixtures" },
-          { k: "cta2Label", label: "Second button label", hint: "Leave empty to hide" }, { k: "cta2Link", label: "Second button link" }
-        ], state.banner);
-      }
-    },    highlights: {
+    highlights: {
       label: "Icon highlights", icon: "star", group: "Website", render: () => listPanel({
         key: "highlights", title: "Icon highlights", lead: "The row of large thin icons under the slider. Four works best.", noun: "highlight",
         fields: [{ k: "title", label: "Title" }, { k: "text", label: "Text", type: "textarea" }, { k: "icon", label: "Icon", type: "icon" }],
@@ -272,7 +262,6 @@
         return objPanel("Facebook feed", "Shows your latest Facebook posts on the home and News pages. New posts appear automatically — nothing to publish.", [
           { k: "enabled", label: "Show Facebook feed", type: "checkbox", full: true },
           { k: "url", label: "Facebook page link", type: "url", full: true, hint: "Must be a public Facebook Page, not a personal profile" },
-          { k: "showInHero", label: "Show latest posts in the home banner", type: "checkbox", full: true },
           { k: "title", label: "Heading" }, { k: "text", label: "Text", type: "textarea" }
         ], state.facebookFeed);
       }
@@ -562,7 +551,7 @@
     $("input[type=file]", manual).addEventListener("change", (e) => {
       const file = e.target.files[0]; if (!file) return;
       file.text().then((t) => {
-        try { const d = JSON.parse(t); if (!d.brand || !(d.banner || d.hero)) throw 0; state = d; K.data = state; save(); go("dashboard"); }
+        try { const d = JSON.parse(t); if (!d.brand || !d.matches) throw 0; state = d; K.data = state; save(); go("dashboard"); }
         catch (err) { K.toast("That file is not a valid backup", "information-circle"); }
       });
     });
