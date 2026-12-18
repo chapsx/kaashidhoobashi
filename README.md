@@ -15,7 +15,7 @@ All content and branding live in **`data/content.js`**, which the portal edits.
 ## Go live on GitHub Pages
 1. Upload every file in this folder to `github.com/chapsx/kaashidhoobashi` (GitHub → *Add file → Upload files*).
 2. Repo → *Settings → Pages* → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
-3. Custom domain: `www.kaashidhoobashi.live` (set by the `CNAME` file). DNS: `www` CNAME → `chapsx.github.io`; apex A records → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. Then tick *Enforce HTTPS*.
+3. Custom domain: `www.kaashidhoobashi.live` (set by the `CNAME` file). DNS: one record only — `www` CNAME → `chapsx.github.io`. Then tick *Enforce HTTPS*.
 
 ## Using the portal
 - Open `/admin.html`. Default password: **`bashi2027`** — change it under *Password*.
