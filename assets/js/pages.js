@@ -143,6 +143,18 @@
 
     // Match schedule (every fixture)
     renderSchedule(d);
+    // Latest news
+    const newsEl = $("#news");
+    if (newsEl) {
+      const latest = [...(d.news || [])].sort((x, y) => (y.date > x.date ? 1 : -1)).slice(0, 3);
+      if (latest.length) newsEl.innerHTML = `
+        <div class="wrap">
+          <div class="section-head reveal"><div><span class="kicker">Club news</span><h2>Latest news</h2></div><a class="link-arrow" href="news.html">All news ${ic("arrow-right-01")}</a></div>
+          <div class="grid grid-3">${latest.map(newsCard).join("")}</div>
+        </div>`;
+      else newsEl.remove();
+    }
+
     // Facebook feed
     const fbEl = $("#facebook");
     const fbHTML = facebookFeed(d);
