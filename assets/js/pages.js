@@ -99,6 +99,11 @@
         <div class="grid grid-3">${news.map(newsCard).join("")}</div>
       </div>`;
 
+    // Facebook feed
+    const fbEl = $("#facebook");
+    const fbHTML = facebookFeed(d);
+    if (fbEl) { if (fbHTML) fbEl.innerHTML = fbHTML; else fbEl.remove(); }
+
     // Squad
     $("#squad").innerHTML = `
       <div class="wrap">
@@ -129,6 +134,29 @@
         </div>
       </div>`;
   };
+
+  // Live Facebook posts via Facebook's official Page Plugin (updates automatically).
+  function facebookFeed(d) {
+    const fb = d.facebookFeed || {};
+    if (!fb.enabled || !fb.url) return "";
+    const w = Math.max(280, Math.min(500, Math.floor((document.querySelector(".wrap") || document.body).clientWidth || 500)));
+    const src = "https://www.facebook.com/plugins/page.php?" + new URLSearchParams({
+      href: fb.url, tabs: "timeline", width: String(w), height: "720",
+      small_header: "false", adapt_container_width: "true", hide_cover: "false", show_facepile: "true"
+    }).toString();
+    return `
+      <div class="wrap fb-feed">
+        <div class="fb-intro reveal">
+          <span class="kicker">${ic("facebook-01")} Facebook</span>
+          <h2>${esc(fb.title || "Latest from Facebook")}</h2>
+          <p>${esc(fb.text || "")}</p>
+          <a class="btn btn-primary" href="${esc(safeUrl(fb.url))}" target="_blank" rel="noopener">${ic("facebook-01")} Follow us on Facebook</a>
+        </div>
+        <div class="fb-frame reveal">
+          <iframe title="${esc(d.brand.name)} on Facebook" src="${esc(src)}" width="${w}" height="720" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
+        </div>
+      </div>`;
+  }
 
   function newsCard(n) {
     return `
@@ -212,7 +240,8 @@
       <section class="page-hero"><div class="wrap">
         <div class="crumbs" style="margin:0"><a href="index.html">Home</a>${ic("arrow-right-01")}<span>News</span></div>
       </div></section>
-      <section style="padding-top:0"><div class="wrap"><div class="grid grid-3">${all.length ? all.map(newsCard).join("") : `<div class="empty" style="grid-column:1/-1">${ic("news")}<p>No news yet.</p></div>`}</div></div></section>`;
+      <section style="padding-top:0"><div class="wrap"><div class="grid grid-3">${all.length ? all.map(newsCard).join("") : `<div class="empty" style="grid-column:1/-1">${ic("news")}<p>No news yet.</p></div>`}</div></div></section>
+      ${facebookFeed(d) ? `<section class="bg-light">${facebookFeed(d)}</section>` : ""}`;
   };
 
   /* =========================================================

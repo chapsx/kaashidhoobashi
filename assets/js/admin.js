@@ -271,6 +271,16 @@
         make: () => ({ icon: "star", title: "New highlight", text: "" })
       })
     },
+    facebookFeed: {
+      label: "Facebook feed", icon: "facebook-01", group: "Website", render: () => {
+        state.facebookFeed = state.facebookFeed || { enabled: true, url: "", title: "Latest from Facebook", text: "" };
+        return objPanel("Facebook feed", "Shows your latest Facebook posts on the home and News pages. New posts appear automatically — nothing to publish.", [
+          { k: "enabled", label: "Show Facebook feed", type: "checkbox", full: true },
+          { k: "url", label: "Facebook page link", type: "url", full: true, hint: "Must be a public Facebook Page, not a personal profile" },
+          { k: "title", label: "Heading" }, { k: "text", label: "Text", type: "textarea" }
+        ], state.facebookFeed);
+      }
+    },
     matches: {
       label: "Fixtures & results", icon: "calendar-03", group: "Website", render: () => listPanel({
         key: "matches", title: "Fixtures & results", lead: "Upcoming matches show a live countdown. Set status to Result and add a score after the game.", noun: "match",

@@ -36,6 +36,12 @@ window.KBT_CONTENT = {
     { "network": "youtube", "url": "" },
     { "network": "whatsapp", "url": "https://wa.me/9607000000" }
   ],
+  "facebookFeed": {
+    "enabled": true,
+    "url": "https://www.facebook.com/profile.php?id=61596727727133",
+    "title": "Latest from Facebook",
+    "text": "Match-day photos, results and team news — straight from our Facebook page. New posts appear here automatically."
+  },
   "hero": [
     {
       "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1800&q=80",
