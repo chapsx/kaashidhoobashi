@@ -172,7 +172,7 @@
         </div>
         <div class="footer-bottom">
           <span>© ${new Date().getFullYear()} ${esc(data.brand.name)}. All rights reserved.</span>
-          <span><a href="terms.html">Terms & conditions</a> · <a href="admin.html">Team portal</a></span>
+          <span><a href="terms.html">Terms & conditions</a></span>
         </div>
       </div>`;
   }
