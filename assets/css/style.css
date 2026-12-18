@@ -557,3 +557,23 @@ textarea.input { min-height: 110px; resize: vertical; line-height: 1.55; }
 .is-next .fx-cal { border-color: rgba(255,255,255,.35); color: #fff; }
 .is-next .fx-cal:hover { background: #fff; color: var(--dark); }
 @media (max-width: 480px) { .crest { width: 54px; height: 54px; } .fx-card { padding: 20px 18px 18px; } .fx-cal span { display: none; } }
+
+/* ---------- Team banner ---------- */
+.team-banner {
+  position: relative; border-radius: calc(var(--radius) * 1.6); overflow: hidden; background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 30px 60px -30px color-mix(in srgb, var(--primary) 55%, transparent);
+  animation: rise .9s var(--ease) both;
+}
+.team-banner img { width: 100%; height: auto; aspect-ratio: 1183 / 373; object-fit: cover; transition: transform 1.2s var(--ease); }
+.team-banner:hover img { transform: scale(1.015); }
+.team-banner::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.6);
+}
+@media (max-width: 640px) { .team-banner { border-radius: var(--radius); } }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* image logos sit on a soft white tile */
+.logo img { height: 46px; width: 46px; object-fit: contain; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.site-footer .logo img { box-shadow: none; }

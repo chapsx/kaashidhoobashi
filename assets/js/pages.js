@@ -107,11 +107,20 @@
      HOME
      ========================================================= */
   K.pages.home = function (d) {
-    // Highlights
-    $("#highlights").innerHTML = `
-      <div class="wrap"><div class="highlights">
-        ${(d.highlights || []).map((h) => `<div class="highlight reveal">${ic(h.icon || "star")}<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join("")}
-      </div></div>`;
+    // Team banner
+    const tb = d.teamBanner || {};
+    const tbEl = $("#team-banner");
+    if (tbEl) {
+      if (tb.image) {
+        const pic = `<img src="${esc(tb.image)}" alt="${esc(tb.alt || d.brand.name)}" fetchpriority="high">`;
+        tbEl.innerHTML = `
+          <div class="wrap">
+            <div class="team-banner">
+              ${tb.link ? `<a href="${esc(safeUrl(tb.link))}">${pic}</a>` : pic}
+            </div>
+          </div>`;
+      } else tbEl.remove();
+    }
 
     // Fixtures
     const next = upcoming(d)[0];

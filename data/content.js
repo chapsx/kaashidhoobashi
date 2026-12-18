@@ -8,12 +8,12 @@ window.KBT_CONTENT = {
     "name": "Kaashidhoo Bashi Team",
     "shortName": "KBT",
     "tagline": "Pride of Kaashidhoo. Power on the bashi court.",
-    "logo": "",
+    "logo": "assets/img/kbt-crest.png",
     "colors": {
-      "primary": "#0E7C86",
-      "accent": "#FF6B4A",
-      "dark": "#0B1F2A",
-      "light": "#F5F8F9"
+      "primary": "#1E9A3E",
+      "accent": "#E9752B",
+      "dark": "#0F2418",
+      "light": "#F4F8F4"
     },
     "headingFont": "Outfit",
     "bodyFont": "Inter",
@@ -42,12 +42,11 @@ window.KBT_CONTENT = {
     "title": "Latest from Facebook",
     "text": "Match-day photos, results and team news — straight from our Facebook page. New posts appear here automatically."
   },
-  "highlights": [
-    { "icon": "champion", "title": "Tournament ready", "text": "Competing in national and atoll bashi championships every season." },
-    { "icon": "user-group", "title": "Community first", "text": "Built by Kaashidhoo families, supported by the whole island." },
-    { "icon": "tennis-ball", "title": "Daily training", "text": "Structured sessions for juniors, youth and senior players." },
-    { "icon": "medal-01", "title": "Proud legacy", "text": "Keeping the traditional Maldivian sport of bashi alive and strong." }
-  ],
+  "teamBanner": {
+    "image": "assets/img/kbt-banner.png",
+    "alt": "Kaashidhoo Bashi Team",
+    "link": ""
+  },
   "matches": [
     { "id": "bam1", "label": "Match 1", "date": "2026-12-20", "time": "18:30", "endTime": "19:30", "opponent": "Bandidhoo Bashi Team", "weAreAway": true, "venue": "Lagoons Ground, Malé", "competition": "BashiBall Association Cup 2026", "stage": "Group D", "status": "upcoming", "score": "" },
     { "id": "bam2", "label": "Match 2", "date": "2026-12-22", "time": "08:30", "endTime": "09:30", "opponent": "Badhahi Team", "weAreAway": false, "venue": "Lagoons Ground, Malé", "competition": "BashiBall Association Cup 2026", "stage": "Group D", "status": "upcoming", "score": "" },

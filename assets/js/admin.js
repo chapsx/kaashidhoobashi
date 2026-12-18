@@ -32,6 +32,7 @@
     "wallet-01", "location-01", "call", "mail-01", "globe-02", "shield-01", "chart-line-data-01", "checkmark-circle-02", "information-circle", "home-01", "link-01"];
   const FONTS = ["Outfit", "Inter", "Poppins", "Manrope", "DM Sans", "Plus Jakarta Sans", "Sora", "Montserrat", "Raleway", "Lexend", "Urbanist", "Figtree", "Rubik", "Nunito", "Work Sans", "Barlow"];
   const PRESETS = [
+    { name: "Kaashidhoo green", primary: "#1E9A3E", accent: "#E9752B", dark: "#0F2418", light: "#F4F8F4" },
     { name: "Lagoon", primary: "#0E7C86", accent: "#FF6B4A", dark: "#0B1F2A", light: "#F5F8F9" },
     { name: "Ocean", primary: "#1D4ED8", accent: "#F59E0B", dark: "#0F172A", light: "#F4F7FB" },
     { name: "Coral reef", primary: "#E1473D", accent: "#0EA5A4", dark: "#1F1A24", light: "#FBF6F4" },
@@ -248,15 +249,16 @@
     dashboard: { label: "Dashboard", icon: "dashboard-square-01", group: "Overview", render: renderDashboard },
     brand: { label: "Brand & design", icon: "paint-board", group: "Overview", render: renderBrand },
 
-    highlights: {
-      label: "Icon highlights", icon: "star", group: "Website", render: () => listPanel({
-        key: "highlights", title: "Icon highlights", lead: "The row of large thin icons under the slider. Four works best.", noun: "highlight",
-        fields: [{ k: "title", label: "Title" }, { k: "text", label: "Text", type: "textarea" }, { k: "icon", label: "Icon", type: "icon" }],
-        row: (x) => ({ title: x.title, sub: esc(x.text), icon: x.icon }),
-        make: () => ({ icon: "star", title: "New highlight", text: "" })
-      })
-    },
-    facebookFeed: {
+    teamBanner: {
+      label: "Team banner", icon: "image-01", group: "Website", render: () => {
+        state.teamBanner = state.teamBanner || { image: "", alt: "", link: "" };
+        return objPanel("Team banner", "The wide team banner at the top of the home page. Use a wide image (about 3:1).", [
+          { k: "image", label: "Banner image", type: "image", max: 2000 },
+          { k: "alt", label: "Image description", hint: "For screen readers and search engines" },
+          { k: "link", label: "Link when clicked", hint: "Optional — e.g. index.html#schedule" }
+        ], state.teamBanner);
+      }
+    },    facebookFeed: {
       label: "Facebook feed", icon: "facebook-01", group: "Website", render: () => {
         state.facebookFeed = state.facebookFeed || { enabled: true, url: "", title: "Latest from Facebook", text: "" };
         return objPanel("Facebook feed", "Shows your latest Facebook posts on the home and News pages. New posts appear automatically — nothing to publish.", [
