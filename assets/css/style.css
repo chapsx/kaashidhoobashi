@@ -678,3 +678,9 @@ textarea.input { min-height: 110px; resize: vertical; line-height: 1.55; }
 .ph-init { position: absolute; left: 16px; bottom: 12px; font-family: var(--font-head); font-weight: 800; font-size: clamp(2.2rem, 3.6vw, 3rem); color: #fff; letter-spacing: -.03em; line-height: 1; }
 .player .ph .num { top: 12px; right: 12px; font-size: 1rem; min-width: 38px; height: 38px; padding: 0 8px; border-radius: 999px; display: grid; place-items: center; background: var(--accent); opacity: 1; text-shadow: none; box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
 .player h4 { font-size: 1.05rem; }
+
+/* News cards on tinted sections */
+.bg-light .card { box-shadow: var(--shadow); }
+.bg-light .card .media { border-radius: calc(var(--radius) * 1.2) calc(var(--radius) * 1.2) 0 0; }
+.bg-light .card .body { padding: 20px 22px 24px; }
+.bg-light .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
