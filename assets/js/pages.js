@@ -351,8 +351,7 @@
     }
     root.innerHTML = `
       <section class="page-hero"><div class="wrap">
-        <div class="crumbs"><a href="index.html">Home</a>${ic("arrow-right-01")}<span>News</span></div>
-        <h1>News & match reports</h1><p>Results, club announcements and stories from ${esc(d.brand.name)}.</p>
+        <div class="crumbs" style="margin:0"><a href="index.html">Home</a>${ic("arrow-right-01")}<span>News</span></div>
       </div></section>
       <section style="padding-top:0"><div class="wrap"><div class="grid grid-3">${all.length ? all.map(newsCard).join("") : `<div class="empty" style="grid-column:1/-1">${ic("news")}<p>No news yet.</p></div>`}</div></div></section>`;
   };
