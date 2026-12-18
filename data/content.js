@@ -38,36 +38,20 @@ window.KBT_CONTENT = {
   ],
   "facebookFeed": {
     "enabled": true,
+    "showInHero": true,
     "url": "https://www.facebook.com/profile.php?id=61596727727133",
     "title": "Latest from Facebook",
     "text": "Match-day photos, results and team news — straight from our Facebook page. New posts appear here automatically."
   },
-  "hero": [
-    {
-      "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1800&q=80",
-      "eyebrow": "Season 2027",
-      "title": "One island. One team. One spirit.",
-      "text": "Kaashidhoo Bashi Team brings the island's proudest tradition to every court in the Maldives.",
-      "ctaLabel": "View fixtures",
-      "ctaLink": "index.html#fixtures"
-    },
-    {
-      "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=80",
-      "eyebrow": "Join the squad",
-      "title": "Train with the champions of tomorrow.",
-      "text": "Open sessions for girls and women of all ages. Bring your energy — we bring the racket.",
-      "ctaLabel": "Contact us",
-      "ctaLink": "index.html#visit"
-    },
-    {
-      "image": "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1800&q=80",
-      "eyebrow": "Match day",
-      "title": "Bring the noise. Back the team.",
-      "text": "Home matches at Kaashidhoo Sports Ground are free for everyone. Come early, bring your family, wear teal.",
-      "ctaLabel": "See the fixtures",
-      "ctaLink": "index.html#fixtures"
-    }
-  ],
+  "banner": {
+    "eyebrow": "Season 2027",
+    "title": "One island. One team. One spirit.",
+    "text": "Kaashidhoo Bashi Team brings the island's proudest tradition to every court in the Maldives.",
+    "ctaLabel": "View fixtures",
+    "ctaLink": "index.html#fixtures",
+    "cta2Label": "Join the team",
+    "cta2Link": "index.html#visit"
+  },
   "highlights": [
     { "icon": "champion", "title": "Tournament ready", "text": "Competing in national and atoll bashi championships every season." },
     { "icon": "user-group", "title": "Community first", "text": "Built by Kaashidhoo families, supported by the whole island." },
