@@ -1,1 +1,2 @@
-.vscode/
+# Packaged site for manual upload (e.g. Hostinger File Manager)
+*.zip
