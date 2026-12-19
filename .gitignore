@@ -1,2 +1,5 @@
+# Local VS Code settings (FTP config, may hold credentials)
+.vscode/
+
 # Packaged site for manual upload (e.g. Hostinger File Manager)
 *.zip
